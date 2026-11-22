@@ -1,0 +1,21 @@
+.{
+    .name = .zid_c,
+    .version = "0.1.0",
+    .fingerprint = 0x9528a57fd5ee0f1a,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        // While developing next to zid. Once zid is tagged, switch to:
+        //   zig fetch --save git+https://github.com/stormogulen/zid#v0.2.0
+        .zid = .{ .path = "../zid" },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "include",
+        "src",
+        "examples",
+        "README.md",
+        "LICENSE",
+        "CHANGELOG.md",
+    },
+}
