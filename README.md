@@ -1,6 +1,6 @@
 # zid-c
 
-[![CI](https://github.com/stormogulen/zid-c/actions/workflows/ci.yml/badge.svg)](https://github.com/stormogulen/zid-c/actions/workflows/main.yml)
+[![CI](https://github.com/stormogulen/zid-c/actions/workflows/main.yml/badge.svg)](https://github.com/stormogulen/zid-c/actions/workflows/main.yml)
 [![Zig](https://img.shields.io/badge/zig-0.16.0-orange)](https://ziglang.org/)
 
 A C API for [zid](https://github.com/stormogulen/zid): time-ordered 64-bit
