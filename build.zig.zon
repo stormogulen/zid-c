@@ -4,10 +4,9 @@
     .fingerprint = 0x9528a57fd5ee0f1a,
     .minimum_zig_version = "0.16.0",
     .dependencies = .{
-        // While developing next to zid. Once zid is tagged, switch to:
-        //   zig fetch --save git+https://github.com/stormogulen/zid#v0.2.0
         .zid = .{
-            .path = "git+https://github.com/stormogulen/zid#4a0b2775118a85f925d52066ef8b6ceae10c7e22",
+            .url = "git+https://github.com/stormogulen/zid#4a0b2775118a85f925d52066ef8b6ceae10c7e22",
+            .hash = "zid-0.3.0-BE7Si-d3BAA1j9IH5venEZAUjVtU9qiBp2ktWQNqgr4r",
         },
     },
     .paths = .{
