@@ -19,3 +19,16 @@
 - `examples/standalone`: a plain C build against the installed files,
   with a Makefile for any `cc`. `zig build test` builds it with
   `zig cc`.
+
+### Documentation
+- `zid.h`: document that each init function re-initializes the
+  generator, that re-initializing the atomic generator while other
+  threads may call into it is a data race, that callers inspecting
+  error codes must treat unrecognized negative values as fatal, that a
+  panic is not a recoverable C API error (it invokes Zig's panic
+  handler, which aborts by default), and that `zid_unpack`'s timestamp
+  is Unix time, not time since the 2025 epoch.
+- `c_api.zig`: explain why clock reads do not access mutable Threaded
+  state in the inspected `std.Io.Threaded` implementation (an
+  implementation detail of that std version, not a guarantee of the
+  std.Io interface), and state the panic behavior precisely.

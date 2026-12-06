@@ -12,14 +12,15 @@
 //!   and every pointer is checked for NULL before use.
 //! - No error unions cross the boundary: every error becomes a code.
 //! - One deliberate exception: zid's always-on "ids strictly increase"
-//!   check still panics, which aborts the process. Continuing would hand
-//!   the caller a duplicate id, which is worse than stopping.
+//!   check still panics: it invokes Zig's panic handler, which aborts
+//!   the process by default. Continuing would hand the caller a
+//!   duplicate id, which is worse than stopping.
 
 const std = @import("std");
 const zid = @import("zid");
 const h = @import("zid_h");
 
-// ---------------------------------------------------------------- the profile
+// -- the profile
 
 /// The id type every C caller gets, built from the header's constants so
 /// the two can't disagree.
@@ -67,11 +68,16 @@ fn checkFits(comptime Generator: type, comptime Storage: type, comptime name: []
     }
 }
 
-// ------------------------------------------------------- the process clock
+// -- the process clock
 
 // A library has no `main` to hand it an `Io`, so it keeps a statically
 // initialized one, as std itself does for debug output. It is only used
-// to read clocks, which is safe from any thread.
+// to read clocks. In the inspected std.Io.Threaded implementation,
+// nowPosix and the corresponding platform implementations discard their
+// userdata and use stateless platform clock calls; concurrent reads
+// therefore do not access mutable Threaded state. This documents an
+// implementation detail of the inspected std implementation, not a
+// guarantee of the std.Io interface.
 var process_io: std.Io.Threaded = .init_single_threaded;
 var process_clock: ?Clock = null;
 
@@ -92,13 +98,13 @@ fn processClock() *Clock {
     return &process_clock.?;
 }
 
-// ------------------------------------------------------------- version
+// -- version
 
 export fn zid_abi_version() c_int {
     return h.ZID_ABI_VERSION;
 }
 
-// ------------------------------------------------------------- generators
+// -- generators
 
 fn nodeFrom(node: u16) ?Id.Node {
     return std.math.cast(Id.Node, node);
@@ -161,7 +167,7 @@ export fn zid_atomic_generator_next(storage: ?*h.zid_atomic_generator_t, out_id:
     return h.ZID_OK;
 }
 
-// ------------------------------------------------------------------ ids
+// -- ids
 
 export fn zid_to_string(id: u64, buf: ?[*]u8, buf_len: usize) c_int {
     const out = buf orelse return h.ZID_ERR_INVALID_ARG;
