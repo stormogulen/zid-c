@@ -1,7 +1,7 @@
 # zid-c
 
 [![CI](https://github.com/stormogulen/zid-c/actions/workflows/main.yml/badge.svg)](https://github.com/stormogulen/zid-c/actions/workflows/main.yml)
-[![Zig](https://img.shields.io/badge/zig-0.16.0-orange)](https://ziglang.org/)
+[![Zig](https://img.shields.io/badge/zig-0.16.0%20%7C%200.17.1-orange)](https://ziglang.org/)
 
 A C API for [zid](https://github.com/stormogulen/zid): time-ordered 64-bit
 ids, generated without allocation, usable from C or anything that can
@@ -18,7 +18,7 @@ that to happen before 1.0 if it has to. When it does, `ZID_ABI_VERSION`
 goes up, and `zid_abi_version()` lets a program check at startup that its
 header and the linked library match.
 
-Requires Zig 0.16.0.
+Works with Zig 0.16.0 and 0.17.1.
 
 ## Building
 

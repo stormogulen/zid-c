@@ -53,20 +53,18 @@ pub fn build(b: *std.Build) void {
         test_step.dependOn(&run_threads.step);
     }
 
-    // examples/standalone: a plain C build against the *installed* header and
-    // library, the way an outside project uses them (its Makefile shows the
-    // same with any `cc`). Only for native builds, where the result can run.
+    // examples/standalone: a plain `cc` command against the header and the
+    // static library, the way an outside project uses them (its Makefile
+    // shows the same with any `cc`). Only for native builds, where the result
+    // can run. The paths come from the build graph rather than the install
+    // prefix, which Zig 0.17 no longer exposes to build scripts.
     if (target.query.isNative() and target.result.os.tag != .windows) {
         const cc = b.addSystemCommand(&.{ b.graph.zig_exe, "cc", "-std=c11", "-Wall", "-Wextra", "-Werror" });
-        cc.addArg(b.fmt("-I{s}", .{b.getInstallPath(.header, "")}));
+        cc.addPrefixedDirectoryArg("-I", b.path("include"));
         cc.addFileArg(b.path("examples/standalone/main.c"));
-        cc.addArg(b.getInstallPath(.lib, "libzid.a"));
+        cc.addArtifactArg(libzid);
         cc.addArg("-o");
         const standalone = cc.addOutputFileArg("standalone");
-        cc.step.dependOn(b.getInstallStep());
-        // Share the build's caches instead of making new ones in the cwd.
-        if (b.cache_root.path) |path| cc.setEnvironmentVariable("ZIG_LOCAL_CACHE_DIR", path);
-        if (b.graph.global_cache_root.path) |path| cc.setEnvironmentVariable("ZIG_GLOBAL_CACHE_DIR", path);
 
         const run_standalone = std.Build.Step.Run.create(b, "run standalone");
         run_standalone.addFileArg(standalone);

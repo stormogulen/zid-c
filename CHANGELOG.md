@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+- Builds on Zig 0.17.1 as well as 0.16.0. The standalone `cc` check takes
+  the header and `libzid.a` from the build graph instead of the install
+  prefix, which 0.17 no longer exposes to build scripts.
+
 ### Added
 - First version, moved out of zid so zid keeps its focus: `libzid.a` and
   `zid.h` with one fixed `OrderedId` profile (41/10/12 bits, 2025-01-01
