@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.16.0",
     .dependencies = .{
         .zid = .{
-            .url = "git+https://github.com/stormogulen/zid#4a0b2775118a85f925d52066ef8b6ceae10c7e22",
-            .hash = "zid-0.3.0-BE7Si-d3BAA1j9IH5venEZAUjVtU9qiBp2ktWQNqgr4r",
+            .url = "https://github.com/stormogulen/zid/archive/refs/tags/v0.4.0.tar.gz",
+            .hash = "zid-0.4.0-BE7SizqZBAAVPi5QqpLhhiICznxJtsCHhT78avzUYHik",
         },
     },
     .paths = .{
